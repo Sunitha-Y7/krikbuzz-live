@@ -10,13 +10,7 @@ A cinematic cricket match centre powered by WebSockets, MongoDB, grounded Gemini
 
 [**Live Website**](https://krikbuzz-live-smartlearn7.ai.studio/) · [**Health Endpoint**](https://krikbuzz-live-smartlearn7.ai.studio/api/health) · [**Architecture**](./ARCHITECTURE.md) · [**API Contract**](./API_CONTRACT.md)
 
-![React 19](https://img.shields.io/badge/React-19-8B5CF6?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4.21-1C172B?style=flat-square&logo=express&logoColor=C4B5FD)
-![WebSockets](https://img.shields.io/badge/WebSocket-ws_8-FF6482?style=flat-square)
-![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas_8.0-34D399?style=flat-square&logo=mongodb&logoColor=white)
-![Gemini AI](https://img.shields.io/badge/Gemini-Interactions_API-C4B5FD?style=flat-square&logo=google&logoColor=100D1C)
+**Tech Stack:** `React 19` | `TypeScript` | `Vite` | `Node.js` | `Express` | `WebSockets` | `MongoDB Atlas` | `Gemini AI`
 
 </div>
 
