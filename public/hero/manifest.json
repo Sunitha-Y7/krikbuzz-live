@@ -1,0 +1,16 @@
+{
+  "sourceIntervalSeconds": [
+    7.9,
+    9.7
+  ],
+  "frameCount": 90,
+  "firstIndex": 0,
+  "lastIndex": 89,
+  "fps": 50,
+  "width": 1280,
+  "height": 720,
+  "pattern": "/hero/frames/frame-{index:03d}.webp",
+  "poster": "/hero/poster.webp",
+  "video": "/hero/hero-helicopter.mp4",
+  "credit": "Footage edit: J.Zeditz"
+}

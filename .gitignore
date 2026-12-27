@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+build/
+dist/
+coverage/
+
+# Local runtime storage, archives & backups
+data/
+backups/
+*.bak
+*.ndjson
+*.tmp
+
+# Environment & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Platform & IDE artifacts
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Internal PDFs, archives & scratch files
+*.pdf
+My Zip/
+tmp/

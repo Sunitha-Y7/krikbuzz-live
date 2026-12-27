@@ -1,0 +1,388 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Lavender Stadium — Dark tokens */
+  --color-ls-bg: #100D1C;
+  --color-ls-surface: #1C172B;
+  --color-ls-elevated: #29213D;
+  --color-ls-border: #342A49;
+  --color-ls-text: #F8FAFC;
+  --color-ls-muted: #B5AACB;
+  --color-ls-primary: #C4B5FD;
+  --color-ls-violet: #8B5CF6;
+  --color-ls-on-primary: #100D1C;
+  --color-ls-live: #FF6482;
+  --color-ls-milestone: #FBBF24;
+  --color-ls-emerald: #34D399;
+  --color-ls-link: #D8CBFF;
+
+  /* Lavender Stadium — Light tokens */
+  --color-ls-light-bg: #F5F3FF;
+  --color-ls-light-surface: #FFFFFF;
+  --color-ls-light-elevated: #EDE9FE;
+  --color-ls-light-border: #DDD6FE;
+  --color-ls-light-text: #201633;
+  --color-ls-light-muted: #655777;
+  --color-ls-light-primary: #6D28D9;
+  --color-ls-light-live: #C42143;
+  --color-ls-light-milestone: #875900;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #100D1C;
+  --surface: #1C172B;
+  --elevated: #29213D;
+  --border: #342A49;
+  --text: #F8FAFC;
+  --muted: #B5AACB;
+  --brand: #C4B5FD;
+  --on-brand: #100D1C;
+  --live: #FF6482;
+  --milestone: #FBBF24;
+  --success: #34D399;
+  --link: #D8CBFF;
+}
+
+.dark {
+  --bg: #100D1C;
+  --surface: #1C172B;
+  --elevated: #29213D;
+  --border: #342A49;
+  --text: #F8FAFC;
+  --muted: #B5AACB;
+  --brand: #C4B5FD;
+  --on-brand: #100D1C;
+  --live: #FF6482;
+  --milestone: #FBBF24;
+  --success: #34D399;
+  --link: #D8CBFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #100D1C;
+    color: #F8FAFC;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(196, 181, 253, 0.34) #100D1C;
+  }
+
+  html::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: #100D1C;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: rgba(196, 181, 253, 0.32);
+    border-radius: 9999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgba(196, 181, 253, 0.56);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #100D1C;
+    color: #F8FAFC;
+  }
+
+  h1, h2, .font-score {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle stadium floodlight gradient reserved exclusively for featured match hero/scoreboard */
+.stadium-glow {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 0%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 90% 10%, rgba(196, 181, 253, 0.14), transparent 60%);
+}
+
+:root:not(.dark) .stadium-glow {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 0%, rgba(139, 92, 246, 0.10), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 90% 10%, rgba(196, 181, 253, 0.16), transparent 60%);
+}
+
+/* Subtle 260ms score update highlight on genuine updates */
+@keyframes kb-score-pulse {
+  0% {
+    background-color: rgba(196, 181, 253, 0.28);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.score-updated {
+  animation: kb-score-pulse 280ms ease-out;
+  border-radius: 0.375rem;
+}
+
+.home-editorial {
+  font-family: "Manrope", "Barlow", system-ui, -apple-system, sans-serif;
+}
+
+@keyframes kb-digit-bump {
+  0% {
+    opacity: 0.55;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kb-digit-bump {
+  animation: kb-digit-bump 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes kb-broadcast-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.kb-broadcast-wipe {
+  animation: kb-broadcast-wipe 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Subtle Lavender Stadium scrollbars */
+.kb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.kb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kb-scroll::-webkit-scrollbar-thumb {
+  background: rgba(181, 170, 203, 0.28);
+  border-radius: 9999px;
+}
+.kb-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 181, 253, 0.45);
+}
+
+/* Subtle animated stadium floodlight drift for hero/scoreboard */
+@keyframes kb-floodlight-drift {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(1.5%, -1%, 0) scale(1.03);
+  }
+}
+
+.stadium-ambient {
+  animation: kb-floodlight-drift 10s ease-in-out infinite;
+}
+
+/* Smooth seamless GPU-accelerated live broadcast ticker marquee */
+@keyframes kb-ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kb-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: kb-ticker-scroll 42s linear infinite;
+}
+
+.kb-ticker-wrap:hover .kb-ticker-track,
+.kb-ticker-wrap:focus-within .kb-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-ticker-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Crisp subtle pulse ring on active live indicator */
+@keyframes kb-live-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 100, 130, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 100, 130, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 100, 130, 0);
+  }
+}
+
+.live-ring {
+  animation: kb-live-ring 2s ease-out infinite;
+}
+
+@keyframes kb-flash-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(196, 181, 253, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(196, 181, 253, 0);
+  }
+}
+
+.event-pulse-ring {
+  animation: kb-flash-border 650ms ease-out;
+}
+
+/* Crisp cricket-ball seam spin for the first-visit preloader */
+@keyframes kb-seam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seam-spin {
+  animation: kb-seam-spin 720ms cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+  transform-origin: center;
+}
+
+/* Distinct 3D Flip Cards: Top Predictors (horizontal Y-flip + lift) */
+.kb-flip-predictor {
+  perspective: 1100px;
+  background: transparent;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kb-flip-predictor:hover,
+.kb-flip-predictor:focus-visible {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.kb-flip-predictor .kb-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+.kb-flip-predictor:hover .kb-flip-inner,
+.kb-flip-predictor:focus-visible .kb-flip-inner,
+.kb-flip-predictor.is-flipped .kb-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.kb-flip-predictor .kb-flip-front,
+.kb-flip-predictor .kb-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kb-flip-predictor .kb-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Distinct 3D Flip Cards: Latest Moments (vertical scoreboard split-flap X-flip) */
+.kb-flip-moment {
+  perspective: 1000px;
+  background: transparent;
+  transition: transform 0.24s ease-out;
+}
+
+.kb-flip-moment:hover,
+.kb-flip-moment:focus-visible {
+  transform: scale(0.985);
+}
+
+.kb-flip-moment .kb-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kb-flip-moment:hover .kb-flip-inner,
+.kb-flip-moment:focus-visible .kb-flip-inner,
+.kb-flip-moment.is-flipped .kb-flip-inner {
+  transform: rotateX(180deg);
+}
+
+.kb-flip-moment .kb-flip-front,
+.kb-flip-moment .kb-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kb-flip-moment .kb-flip-back {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

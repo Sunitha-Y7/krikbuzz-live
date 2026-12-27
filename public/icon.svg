@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Krikbuzz Live">
+  <rect width="512" height="512" rx="112" fill="#100D1C"/>
+  <rect x="20" y="20" width="472" height="472" rx="94" fill="none" stroke="#342A49" stroke-width="6"/>
+  <defs>
+    <clipPath id="kb-ball-clip">
+      <circle cx="256" cy="256" r="151"/>
+    </clipPath>
+  </defs>
+  <!-- Cricket ball body -->
+  <circle cx="256" cy="256" r="158" fill="#1C172B" stroke="#C4B5FD" stroke-width="14"/>
+  <!-- Diagonal stitched seam sweeping bottom-left to top-right -->
+  <g clip-path="url(#kb-ball-clip)" transform="rotate(38 256 256)">
+    <!-- Subtle violet leather seam band -->
+    <rect x="220" y="80" width="72" height="352" fill="#8B5CF6" opacity="0.22"/>
+    <!-- Left raised stitch row -->
+    <path d="M232 92 L232 420" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round"/>
+    <!-- Center raised live seam cord -->
+    <path d="M256 88 L256 424" fill="none" stroke="#FF6482" stroke-width="18" stroke-linecap="round"/>
+    <!-- Right raised stitch row -->
+    <path d="M280 92 L280 420" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round"/>
+  </g>
+  <!-- Clean stadium floodlight rim arc in opposite upper-left quadrant -->
+  <path d="M150 206 A124 124 0 0 1 224 134" fill="none" stroke="#C4B5FD" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+</svg>

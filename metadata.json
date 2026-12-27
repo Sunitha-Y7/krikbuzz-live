@@ -1,0 +1,6 @@
+{
+  "name": "Krikbuzz Live",
+  "description": "Every Ball. Every Moment. Live. Real-time cricket match centre with WebSocket ball-by-ball updates, grounded AI commentary, Ask the Match assistant, predictions, leaderboard, and moderated fan chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

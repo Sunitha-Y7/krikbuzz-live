@@ -1,0 +1,13 @@
+Video source: user-provided “Ms Dhoni 4K batting clips - Free to use - Give credit to J.Zeditz”.
+Selected source interval: 00:07.900–00:09.700.
+Credit: Footage edit: J.Zeditz. Original broadcast marks preserved.
+Source title requests attribution; public redistribution rights of underlying broadcast footage are not independently verified.
+Sound: three generated stadium crowd MP3 effects (public/sfx/four-applause.mp3, six-applause.mp3, wicket-applause.mp3) paired with optional Web Speech API announcer cues.
+Team & Player Media (src/assets/images/, mapped in src/lib/teamMedia.ts):
+  - india_captain_portrait_1798383003844.jpg (India team visual)
+  - australia_captain_portrait_1798383004823.jpg (Australia team visual — removed from SRH to prevent kit mismatch)
+  - india_team_crest_1798383003892.jpg (India crest)
+  - australia_team_crest_1798383005190.jpg (Australia crest)
+  - mi_player_portrait_1798383005329.jpg (Mumbai Indians team visual)
+  - stadium_hero_night_1797954658854.jpg (Dark lavender stadium backdrop)
+  Teams without a verified kit-matched portrait render clean initials/crest badges.
