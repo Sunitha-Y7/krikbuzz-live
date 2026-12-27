@@ -52,7 +52,7 @@ A cinematic cricket match centre powered by WebSockets, MongoDB, grounded Gemini
 Requires **Node.js 22+** and **npm**. This app requires a **persistent Node.js host** capable of holding open WebSocket connections.
 
 ```bash
-git clone https://github.com/<your-username>/krikbuzz-live.git
+git clone https://github.com/Sunitha-Y7/krikbuzz-live.git
 cd krikbuzz-live
 npm ci
 cp .env.example .env
